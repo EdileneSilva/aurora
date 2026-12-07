@@ -1,0 +1,129 @@
+html,body{margin:0;height:100%;overflow:hidden;background:#F4F4F4;font-family:'Arimo',Helvetica,Arial,sans-serif;color:#001B43}
+#wrap{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.mono{font-variant-numeric:tabular-nums}
+.disp{font-family:'Arvo',Helvetica,Arial,serif}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:not-allowed;opacity:.45}
+
+.root{position:relative;width:1440px;height:900px;box-sizing:border-box;padding:22px 40px;display:flex;flex-direction:column;gap:14px;background:#F4F4F4}
+.head{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;column-gap:28px}
+.title{margin:0;font-weight:700;font-size:36px;line-height:1}
+.title span{font-weight:400;color:#1893B1}
+.sub{font-size:15px;color:#646464;margin-top:6px}
+.tabs{display:flex;background:#E3E3E3;border-radius:40px;padding:4px;gap:4px}
+.tab{height:42px;padding:0 20px;border:0;border-radius:40px;background:transparent;font-size:16px;font-weight:600;color:#646464;display:flex;align-items:center;gap:8px}
+.tab b{display:inline-flex;width:22px;height:22px;border-radius:11px;background:#D0D0D0;color:#fff;align-items:center;justify-content:center;font-size:13px}
+.tab.on{background:#FFFFFF;color:#001B43;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tab.on b{background:#1EB8DE;color:#001B43}
+.tools{display:flex;gap:10px;align-items:center}
+.counters{display:flex;gap:22px;font-size:16px;white-space:nowrap;margin-right:8px}
+.counters b{margin-left:4px;font-variant-numeric:tabular-nums;font-weight:500}
+.tool{height:42px;padding:0 18px;border:1.5px solid #BDBDBD;border-radius:40px;background:#FFFFFF;color:#001B43;font-size:15px;font-weight:500;display:flex;align-items:center;gap:8px}
+.tool.icon{width:46px;padding:0;justify-content:center}
+
+.main{display:flex;gap:20px;flex-grow:1;min-height:0}
+.panel{position:relative;background:#FFFFFF;border:1px solid #D0D0D0;border-radius:16px;padding:16px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;min-height:0}
+.terrain{width:626px;flex-shrink:0}
+.mesures{flex-grow:1;min-width:0}
+.ptitle{display:flex;align-items:center;gap:12px;font-size:16px;min-height:28px}
+.ptitle .note{color:#646464;font-size:14px;flex-grow:1}
+.mini{height:28px;padding:0 12px;border:1.5px solid #D0D0D0;border-radius:40px;background:#fff;font-size:13px;color:#001B43}
+.mini.on{background:#1EB8DE;border-color:#1EB8DE;color:#001B43}
+#map{display:block;border-radius:12px;overflow:hidden;flex-shrink:0;background:#8FC6DA}
+#map .cand{cursor:pointer}
+#map .cand rect.hl{animation:pulse 1.1s ease-in-out infinite}
+#map .cand:hover rect.hl{fill-opacity:.55}
+@keyframes pulse{0%,100%{stroke-opacity:1}50%{stroke-opacity:.35}}
+#truck{transition:none}
+#truck.glide{transition:transform 1s ease-in-out}
+
+.card{flex-grow:1;min-height:0;overflow:auto;border:1px solid #E3E3E3;border-radius:12px;background:#fff;padding:12px 16px;font-size:15px;line-height:1.45}
+.card h3{margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:10px}
+.card p{margin:4px 0}
+.card .look{color:#1893B1;font-weight:500}
+.chip{display:inline-block;width:16px;height:16px;border-radius:4px;border:1px solid rgba(0,0,0,.25);vertical-align:-2px;flex-shrink:0}
+
+#ribbon{position:relative;height:26px;border-radius:6px;background:#F4F4F4;overflow:hidden;flex-shrink:0}
+#ribbon div{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;white-space:nowrap;overflow:hidden;border-right:2px solid #FFFFFF;box-sizing:border-box}
+#ribbon .unk{background:repeating-linear-gradient(135deg,#D9D9D9 0 4px,#F0F0F0 4px 8px);color:#646464;font-weight:600}
+#charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex-grow:1;min-height:0}
+.chart{display:flex;flex-direction:column;gap:2px;border:1px solid #E3E3E3;border-radius:10px;padding:6px 10px 6px;background:#fff;min-height:0;min-width:0}
+.chart .ch{display:flex;align-items:baseline;gap:6px;font-size:13px;white-space:nowrap}
+.chart .ch b{font-weight:600}
+.chart .ch .t{color:#646464;overflow:hidden;text-overflow:ellipsis}
+.chart .ch .v{margin-left:auto;font-variant-numeric:tabular-nums;font-size:13px}
+.chart .ch .u{color:#646464;font-size:11px}
+.chart svg{flex-grow:1;min-height:0;width:100%;display:block}
+.chart svg text{font-variant-numeric:tabular-nums;font-size:10px;fill:#8A8A8A}
+.foot{font-size:12px;color:#646464;line-height:1.35}
+
+.card.indice{background:#FFFAEB;border-color:#FDB813}
+.card.indice .hrow{margin:6px 0}
+.hrow{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.4}
+.hrow .chip{width:22px;height:22px;margin-top:1px}
+
+.bar{display:grid;grid-template-columns:190px auto 1fr;gap:22px;align-items:center;background:#001B43;border-radius:16px;padding:14px 22px;color:#F4F4F4;min-height:70px}
+.bar .lab{font-weight:600;font-size:19px;line-height:1.2}
+#actions{display:flex;gap:10px}
+#feedback{font-size:15px;line-height:1.4}
+#feedback.ok{color:#9BE3B0}
+#feedback.ko{color:#FFB4A8}
+.btn{height:48px;padding:0 24px;border:0;border-radius:40px;background:#1EB8DE;color:#001B43;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.btn.light{background:#FDB82B;color:#001B43}
+.btn.ghost{background:transparent;border:1.5px solid #4A5B7A;color:#F4F4F4}
+.btn.hint{background:#FFF6DA;color:#001B43;border:1.5px solid #FDB813}
+.btn.hint small{font-weight:400;font-size:11px;text-transform:none;letter-spacing:0;display:block;line-height:1}
+
+.modal{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(27,31,36,.55);z-index:10}
+.modal.show{display:flex}
+.mbox{background:#FFFFFF;border-radius:18px;padding:28px 32px;width:640px;max-height:780px;overflow:auto;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;font-size:15px}
+.mbox h2{margin:0;font-size:30px}
+.mbox .big{color:#1893B1;font-family:'Arvo',serif;font-size:64px;font-weight:800;line-height:1;color:#1EB8DE}
+.mbox table{border-collapse:collapse;width:100%;font-size:14px}
+.mbox th,.mbox td{text-align:left;padding:5px 8px;border-bottom:1px solid #E3E3E3}
+.mbox th{color:#646464;font-weight:500}
+.mbox .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mbox input[type=text],.mbox input[type=number],.mbox select{height:40px;border:1.5px solid #BDBDBD;border-radius:8px;padding:0 10px;font:inherit;background:#fff}
+.mbox .btn{height:44px;font-size:15px}
+.mbox .btn.sec{background:#E3E3E3;color:#001B43}
+.mbox .btn.danger{background:#B42318}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+.steps span{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:6px;background:#fff;border:1px solid #E3E3E3;font-size:13px}
+.varlist{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+.varlist label{display:flex;gap:8px;align-items:center}
+.muted{color:#646464;font-size:13px}
+
+/* Identité IMT Nord Europe : titres de cartes en Arvo, liseré cyan */
+.card h3,.mbox h2,.ptitle b{font-family:'Arvo',serif;font-weight:700}
+.panel{border-top:4px solid #1EB8DE}
+.bar .lab{font-family:'Arvo',serif}
+.logo{display:block;height:64px;background:#fff;border-radius:10px;overflow:hidden;margin-right:-8px}
+.logo img{height:100%;display:block}
+
+/* ---------- Mise en page portrait (téléphone tenu debout) ---------- */
+.root.portrait{width:820px;padding:20px 18px;gap:12px}
+.portrait .head{grid-template-columns:auto 1fr auto;grid-template-areas:"logo titre titre" "onglets onglets outils";row-gap:14px;column-gap:16px}
+.portrait .head>.logo{grid-area:logo;justify-self:start;width:max-content}
+.portrait .head>div:first-of-type{grid-area:titre}
+.portrait .head>.tabs{grid-area:onglets;justify-self:start}
+.portrait .head>.tools{grid-area:outils;justify-self:end}
+.portrait .title{font-size:30px}
+.portrait .sub{font-size:14px}
+.portrait .counters{gap:14px;font-size:15px}
+.portrait .main{flex-direction:column;gap:12px}
+.portrait .terrain{width:auto;flex-shrink:0}
+.portrait #map{width:100%;height:auto}
+.portrait .card{flex-grow:0;height:170px}
+.portrait .mesures{flex-grow:1;min-height:0}
+.portrait .bar{grid-template-columns:1fr;gap:10px;padding:14px 18px}
+.portrait .bar .lab{display:none}
+.portrait #actions{flex-wrap:wrap}
+.portrait #feedback{min-height:42px}
+.portrait .mbox{width:760px}
+
+/* Graphiques agrandis quand on affiche peu de mesures */
+#charts.grand .chart .ch{font-size:15px}
+#charts.grand .chart .ch .v{font-size:15px}
+#charts.grand .chart .ch .u{font-size:12px}
+#charts.grand .chart svg text{font-size:12px}
